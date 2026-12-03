@@ -6,6 +6,8 @@ on:
       - 'src/xyra_logic/condition_diagnostic.py'
       - 'tests/test_logic_condition_001.py'
       - 'tests/test_logic_condition_001_crosscheck.py'
+      - 'standards/XYRA_LOGIC_STANDARD_002_PROPOSED.md'
+      - 'docs/diagnostics/LOGIC-AIR-QUAL-002-PROTOCOL.md'
       - '.github/workflows/logic-condition-001-tests.yml'
   workflow_dispatch:
 
