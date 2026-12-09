@@ -9,6 +9,7 @@ P1IA_PATH = PATH.parent / "p1_ia_groups.json"
 PRIMITIVES_PATH = PATH.parent / "p1_ia_01_primitives.json"
 CONSEQUENCES_PATH = PATH.parent / "p1_ia_02_consequences.json"
 THEOREMS_PATH = PATH.parent / "p1_ia_02a_theorems.json"
+DERIVATIONS_PATH = PATH.parent / "p1_ia_02b_derivations.json"
 
 
 class PMRegisterStructureTests(unittest.TestCase):
@@ -185,6 +186,40 @@ class P1IA02AModernSemanticOracleTests(unittest.TestCase):
         self.assertEqual(self.data["executive_authorization"], "HOLD")
         self.assertEqual([c["pm"] for c in self.data["cases"]], ["*2.01","*2.02"])
         self.assertTrue(all(not c["historical_proof_verified"] for c in self.data["cases"]))
+
+
+class P1IA02BHistoricalDependencyTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data=json.loads(DERIVATIONS_PATH.read_text(encoding="utf-8"))
+
+    def test_exact_primitive_dependencies_and_step_roles(self):
+        ps=self.data["proofs"]
+        self.assertEqual([p["id"] for p in ps],["*2.01","*2.02"])
+        self.assertEqual([p["steps"][0]["source"] for p in ps],["*1.2","*1.3"])
+        for p in ps:
+            with self.subTest(theorem=p["id"]):
+                self.assertEqual(len(p["steps"]),2)
+                self.assertEqual([s["kind"] for s in p["steps"]],
+                    ["PRIMITIVE_SCHEMA_INSTANCE","DEFINITION_REWRITE"])
+                self.assertEqual(p["steps"][1]["source"],"*1.01")
+                self.assertEqual(p["steps"][1]["premise_step_ids"],[1])
+                self.assertEqual(p["steps"][0]["substitution"],{"p":"not p"})
+                self.assertEqual(p["steps"][-1]["formula"],p["target"])
+
+    def test_formulas_match_historical_transcription(self):
+        formulas={p["id"]:[s["formula"] for s in p["steps"]] for p in self.data["proofs"]}
+        self.assertEqual(formulas["*2.01"],[
+            "((not p or not p) -> not p)","((p -> not p) -> not p)"])
+        self.assertEqual(formulas["*2.02"],[
+            "(q -> (not p or q))","(q -> (p -> q))"])
+
+    def test_no_independent_or_mechanical_certification(self):
+        self.assertEqual(self.data["independent_signoff"],"PENDING")
+        for p in self.data["proofs"]:
+            self.assertTrue(p["proof_steps_from_source"])
+            self.assertFalse(p["mechanical_replay_of_original_rule_system"])
+            self.assertFalse(p["independent_review"])
 
 
 if __name__ == "__main__":
