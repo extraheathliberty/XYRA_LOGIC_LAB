@@ -8,6 +8,7 @@ PATH = Path(__file__).resolve().parents[1] / "registers" / "pm_dev_001_sections.
 P1IA_PATH = PATH.parent / "p1_ia_groups.json"
 PRIMITIVES_PATH = PATH.parent / "p1_ia_01_primitives.json"
 CONSEQUENCES_PATH = PATH.parent / "p1_ia_02_consequences.json"
+THEOREMS_PATH = PATH.parent / "p1_ia_02a_theorems.json"
 
 
 class PMRegisterStructureTests(unittest.TestCase):
@@ -145,6 +146,45 @@ class P1IA02SourceInventoryTests(unittest.TestCase):
                 self.assertFalse(item["proof_dependencies_verified"])
                 self.assertEqual(item["gate"], "G0_SOURCE_MAPPED")
                 self.assertEqual(item["proof_replay_status"], "NOT_ATTEMPTED")
+
+
+class P1IA02AModernSemanticOracleTests(unittest.TestCase):
+    """Independent test-only truth-table oracle; not PM proof reproduction."""
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.loads(THEOREMS_PATH.read_text(encoding="utf-8"))
+
+    @staticmethod
+    def imp(a,b):
+        return (not a) or b
+
+    def test_2_01_classical_tautology(self):
+        for p in (False, True):
+            with self.subTest(p=p):
+                self.assertTrue(self.imp(self.imp(p,not p),not p))
+
+    def test_2_02_classical_tautology(self):
+        for p in (False, True):
+            for q in (False, True):
+                with self.subTest(p=p,q=q):
+                    self.assertTrue(self.imp(q,self.imp(p,q)))
+
+    def test_adversarial_negative_controls(self):
+        imp = self.imp
+        p,q = False,True
+        self.assertTrue(imp(p,q))
+        self.assertTrue(q)
+        self.assertFalse(p)
+        self.assertFalse(imp(imp(p,not p),p))
+        self.assertFalse(imp(q,imp(q,p)))
+
+    def test_unqualified_pm_proofs_cannot_be_claimed(self):
+        self.assertEqual(self.data["status"], "DESIGN_ONLY")
+        self.assertFalse(self.data["original_pm_proofs_verified"])
+        self.assertEqual(self.data["independent_assurance"], "NOT_PERFORMED")
+        self.assertEqual(self.data["executive_authorization"], "HOLD")
+        self.assertEqual([c["pm"] for c in self.data["cases"]], ["*2.01","*2.02"])
+        self.assertTrue(all(not c["historical_proof_verified"] for c in self.data["cases"]))
 
 
 if __name__ == "__main__":
