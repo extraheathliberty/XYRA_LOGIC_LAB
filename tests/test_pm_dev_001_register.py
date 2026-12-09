@@ -5,6 +5,7 @@ from pathlib import Path
 import unittest
 
 PATH = Path(__file__).resolve().parents[1] / "registers" / "pm_dev_001_sections.json"
+P1IA_PATH = PATH.parent / "p1_ia_groups.json"
 
 
 class PMRegisterStructureTests(unittest.TestCase):
@@ -37,6 +38,37 @@ class PMRegisterStructureTests(unittest.TestCase):
         ranges = [s["pm_numbered_range"] for s in self.data["sections"]]
         self.assertEqual(len(ranges), len(set(ranges)))
         self.assertTrue(all(s.startswith("*") and "–*" in s for s in ranges))
+
+
+class P1IADesignMappingTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.loads(P1IA_PATH.read_text(encoding="utf-8"))
+
+    def test_five_original_groups_exact_order(self):
+        actual = [(g["pm_group"], g["pm_title"], g["source_page"]) for g in self.data["development_groups"]]
+        self.assertEqual(actual, [
+            ("*1", "Primitive Ideas and Propositions", 95),
+            ("*2", "Immediate Consequences of the Primitive Propositions", 102),
+            ("*3", "The Logical Product of two Propositions", 114),
+            ("*4", "Equivalence and Formal Rules", 120),
+            ("*5", "Miscellaneous Propositions", 128),
+        ])
+
+    def test_research_only_no_unearned_certification(self):
+        self.assertFalse(self.data["certified"])
+        self.assertEqual(self.data["independent_assurance"], "NOT_PERFORMED")
+        self.assertEqual(self.data["claim_level"], "GROUP TITLES AND PAGES SOURCE VERIFIED; SUBTHEOREMS NOT MAPPED")
+        self.assertTrue(all(g["gate"] in {"G0_SOURCE_MAPPED", "G1_DESIGN_CANDIDATE"}
+                            for g in self.data["development_groups"]))
+
+    def test_each_group_has_explicit_limitations_and_acceptance(self):
+        for g in self.data["development_groups"]:
+            with self.subTest(group=g["id"]):
+                self.assertTrue(g["limitations"])
+                self.assertTrue(g["design_contract"])
+                self.assertTrue(g["acceptance"])
+                self.assertEqual(len(set(g["acceptance"])), len(g["acceptance"]))
 
 
 if __name__ == "__main__":
