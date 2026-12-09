@@ -1,0 +1,94 @@
+{
+  "record": "PM-DEV-001/P1-IA-02B",
+  "date": "2026-12-09",
+  "status": "SOURCE_DERIVATION_RECONSTRUCTED_DESIGN_ONLY",
+  "source_edition": "Principia Mathematica Volume I (1910), printed p.104",
+  "source": "https://en.wikisource.org/wiki/Page:Russell,_Whitehead_-_Principia_Mathematica,_vol._I,_1910.djvu/126",
+  "rule_explanation": "https://en.wikisource.org/wiki/Page:Russell,_Whitehead_-_Principia_Mathematica,_vol._I,_1910.djvu/124",
+  "notation": "⊃ is material implication, ∨ disjunction, ∼ negation, ⊢ assertion; original dot punctuation governs grouping",
+  "independent_signoff": "PENDING",
+  "proofs": [
+    {
+      "id": "*2.01",
+      "alias": "Abs",
+      "target": "((p -> not p) -> not p)",
+      "steps": [
+        {
+          "n": 1,
+          "kind": "PRIMITIVE_SCHEMA_INSTANCE",
+          "source": "*1.2",
+          "source_alias": "Taut",
+          "substitution": {
+            "p": "not p"
+          },
+          "formula": "((not p or not p) -> not p)",
+          "premise_step_ids": [],
+          "annotation": "Taut [~p/p]"
+        },
+        {
+          "n": 2,
+          "kind": "DEFINITION_REWRITE",
+          "source": "*1.01",
+          "formula": "((p -> not p) -> not p)",
+          "premise_step_ids": [
+            1
+          ],
+          "annotation": "[(1).(*1.01)] substitutes p⊃~p for ~p∨~p"
+        }
+      ],
+      "proof_steps_from_source": true,
+      "mechanical_replay_of_original_rule_system": false,
+      "independent_review": false
+    },
+    {
+      "id": "*2.02",
+      "alias": "Simp",
+      "target": "(q -> (p -> q))",
+      "steps": [
+        {
+          "n": 1,
+          "kind": "PRIMITIVE_SCHEMA_INSTANCE",
+          "source": "*1.3",
+          "source_alias": "Add",
+          "substitution": {
+            "p": "not p"
+          },
+          "formula": "(q -> (not p or q))",
+          "premise_step_ids": [],
+          "annotation": "Add [~p/p]"
+        },
+        {
+          "n": 2,
+          "kind": "DEFINITION_REWRITE",
+          "source": "*1.01",
+          "formula": "(q -> (p -> q))",
+          "premise_step_ids": [
+            1
+          ],
+          "annotation": "[(1).(*1.01)] substitutes p⊃q for ~p∨q"
+        }
+      ],
+      "proof_steps_from_source": true,
+      "mechanical_replay_of_original_rule_system": false,
+      "independent_review": false
+    }
+  ],
+  "negative_controls": [
+    {
+      "id": "N1",
+      "invalid": "((p -> not p) -> p)",
+      "countermodel": {
+        "p": false
+      }
+    },
+    {
+      "id": "N2",
+      "invalid": "(q -> (q -> p))",
+      "countermodel": {
+        "p": false,
+        "q": true
+      }
+    }
+  ],
+  "scope": "This records printed proof transitions and modern notation; neither a certified original axiom-calculus checker nor externally independent mathematical signoff."
+}

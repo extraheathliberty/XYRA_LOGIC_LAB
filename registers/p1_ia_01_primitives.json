@@ -1,0 +1,160 @@
+{
+  "record": "PM-DEV-001/P1-IA-01",
+  "version": "0.2-draft",
+  "date": "2026-12-09",
+  "source": "Whitehead & Russell Principia Mathematica vol I (1910) pp 95–102",
+  "primary_source_url": "https://www.gutenberg.org/files/78050/78050-h/78050-h.htm",
+  "source_anchor": "section Part I A *1, beginning around HTML source line 1175",
+  "scope": "Historical primitive ideas and numbered units *1.01 to *1.72. Interpretations are paraphrases/modern schemata subject to independent checking, not certified equivalent originals.",
+  "status": "DESIGN_ONLY",
+  "independent_assurance": "NOT_PERFORMED",
+  "committee_admission": false,
+  "executive_activation": false,
+  "primitive_ideas": [
+    "elementary propositions",
+    "elementary propositional functions",
+    "assertion of a proposition",
+    "assertion of a propositional function",
+    "negation",
+    "disjunction"
+  ],
+  "notable_distinctions": [
+    "PM distinguishes a definition from a primitive proposition and a metatheoretic inference principle from an object-level conditional.",
+    "Historical *1.11 and *1.72 explicitly depend on propositional functions and type-sensitive identification.",
+    "Modern two-valued schema validity cannot certify historical logical foundation or type-system soundness."
+  ],
+  "nodes": [
+    {
+      "id": "*1.01",
+      "classification": "DEFINITION",
+      "title": "Material implication",
+      "modern_candidate": "IMP(p,q) := OR(NOT(p),q)",
+      "kind": "FORMULA_DEFINITION",
+      "gate": "G1_DESIGN",
+      "caveat": "Schema equivalence candidate; no PM proof reproduction",
+      "implementation_claim": "NOT_ADMITTED",
+      "historical_equivalence": "PENDING_INDEPENDENT_REVIEW",
+      "test_claim": "DESIGN_SPEC_ONLY"
+    },
+    {
+      "id": "*1.1",
+      "classification": "INFERENCE_PRINCIPLE",
+      "title": "Elementary inference from asserted antecedent and implication",
+      "modern_candidate": "ASSERT(p), ASSERT(IMP(p,q)) -> ASSERT(q)",
+      "kind": "META_RULE",
+      "gate": "G1_DESIGN",
+      "caveat": "Distinguish assertion discharge from object-language implication",
+      "implementation_claim": "NOT_ADMITTED",
+      "historical_equivalence": "PENDING_INDEPENDENT_REVIEW",
+      "test_claim": "DESIGN_SPEC_ONLY"
+    },
+    {
+      "id": "*1.11",
+      "classification": "TYPE_SENSITIVE_INFERENCE",
+      "title": "Inference between asserted propositional functions",
+      "modern_candidate": "ASSERT(phi(x)), ASSERT(IMP(phi(x),psi(x))) -> ASSERT(psi(x))",
+      "kind": "TYPE_DEPENDENT_RULE",
+      "gate": "G0_MAPPED",
+      "caveat": "Requires formally typed function signatures and shared meaningful domain; not reducible to simple untyped MP",
+      "implementation_claim": "NOT_ADMITTED",
+      "historical_equivalence": "PENDING_INDEPENDENT_REVIEW",
+      "test_claim": "DESIGN_SPEC_ONLY"
+    },
+    {
+      "id": "*1.2",
+      "classification": "PRIMITIVE_SCHEMA",
+      "title": "Tautology",
+      "modern_candidate": "IMP(OR(p,p),p)",
+      "kind": "BOOLEAN_SCHEMA",
+      "gate": "G1_DESIGN",
+      "caveat": "Truth-table verification does not grant adoption as primitive in modern calculus",
+      "implementation_claim": "NOT_ADMITTED",
+      "historical_equivalence": "PENDING_INDEPENDENT_REVIEW",
+      "test_claim": "DESIGN_SPEC_ONLY"
+    },
+    {
+      "id": "*1.3",
+      "classification": "PRIMITIVE_SCHEMA",
+      "title": "Addition",
+      "modern_candidate": "IMP(q,OR(p,q))",
+      "kind": "BOOLEAN_SCHEMA",
+      "gate": "G1_DESIGN",
+      "caveat": "Ordering of disjuncts retained from PM source prose",
+      "implementation_claim": "NOT_ADMITTED",
+      "historical_equivalence": "PENDING_INDEPENDENT_REVIEW",
+      "test_claim": "DESIGN_SPEC_ONLY"
+    },
+    {
+      "id": "*1.4",
+      "classification": "PRIMITIVE_SCHEMA",
+      "title": "Permutation",
+      "modern_candidate": "IMP(OR(p,q),OR(q,p))",
+      "kind": "BOOLEAN_SCHEMA",
+      "gate": "G1_DESIGN",
+      "caveat": "Both directions of commutativity may be separately derivable",
+      "implementation_claim": "NOT_ADMITTED",
+      "historical_equivalence": "PENDING_INDEPENDENT_REVIEW",
+      "test_claim": "DESIGN_SPEC_ONLY"
+    },
+    {
+      "id": "*1.5",
+      "classification": "PRIMITIVE_SCHEMA",
+      "title": "Associative permutation",
+      "modern_candidate": "IMP(OR(p,OR(q,r)),OR(q,OR(p,r)))",
+      "kind": "BOOLEAN_SCHEMA",
+      "gate": "G1_DESIGN",
+      "caveat": "Not the bare reassociation formula; distinguish the exact PM premise/conclusion",
+      "implementation_claim": "NOT_ADMITTED",
+      "historical_equivalence": "PENDING_INDEPENDENT_REVIEW",
+      "test_claim": "DESIGN_SPEC_ONLY"
+    },
+    {
+      "id": "*1.6",
+      "classification": "PRIMITIVE_SCHEMA",
+      "title": "Summation",
+      "modern_candidate": "IMP(IMP(q,r),IMP(OR(p,q),OR(p,r)))",
+      "kind": "BOOLEAN_SCHEMA",
+      "gate": "G1_DESIGN",
+      "caveat": "Valid Boolean formula but primitive role is foundational choice",
+      "implementation_claim": "NOT_ADMITTED",
+      "historical_equivalence": "PENDING_INDEPENDENT_REVIEW",
+      "test_claim": "DESIGN_SPEC_ONLY"
+    },
+    {
+      "id": "*1.7",
+      "classification": "FORMATION_PRINCIPLE",
+      "title": "Negation retains elementary-proposition status",
+      "modern_candidate": "ELEMENTARY(p) -> ELEMENTARY(NOT(p))",
+      "kind": "TYPE_FORMATION",
+      "gate": "G0_MAPPED",
+      "caveat": "Needs meaning of elementary/formation, not Boolean validity",
+      "implementation_claim": "NOT_ADMITTED",
+      "historical_equivalence": "PENDING_INDEPENDENT_REVIEW",
+      "test_claim": "DESIGN_SPEC_ONLY"
+    },
+    {
+      "id": "*1.71",
+      "classification": "FORMATION_PRINCIPLE",
+      "title": "Disjunction retains elementary-proposition status",
+      "modern_candidate": "ELEMENTARY(p), ELEMENTARY(q) -> ELEMENTARY(OR(p,q))",
+      "kind": "TYPE_FORMATION",
+      "gate": "G0_MAPPED",
+      "caveat": "Needs expression-kind rules, not Boolean validity",
+      "implementation_claim": "NOT_ADMITTED",
+      "historical_equivalence": "PENDING_INDEPENDENT_REVIEW",
+      "test_claim": "DESIGN_SPEC_ONLY"
+    },
+    {
+      "id": "*1.72",
+      "classification": "TYPE_IDENTIFICATION",
+      "title": "Identification of real variables in propositional functions",
+      "modern_candidate": "TYPE_COMPATIBLE(phi,psi) -> ADMISSIBLE_SHARED_VARIABLE(phi,psi)",
+      "kind": "TYPE_FORMATION",
+      "gate": "G0_MAPPED",
+      "caveat": "Requires rigorous type / bound-variable conditions; not implemented",
+      "implementation_claim": "NOT_ADMITTED",
+      "historical_equivalence": "PENDING_INDEPENDENT_REVIEW",
+      "test_claim": "DESIGN_SPEC_ONLY"
+    }
+  ]
+}

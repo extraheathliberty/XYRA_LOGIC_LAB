@@ -1,0 +1,66 @@
+{
+  "node": "P1-IA-02A",
+  "date": "2026-12-09",
+  "status": "DESIGN_ONLY",
+  "original_pm_proofs_verified": false,
+  "independent_assurance": "NOT_PERFORMED",
+  "executive_authorization": "HOLD",
+  "test_scope": "BOOLEAN_SEMANTICS_ONLY",
+  "source_links": [
+    "https://www.gutenberg.org/files/78050/78050-h/78050-h.htm",
+    "https://plato.stanford.edu/entries/pm-notation/",
+    "https://link.springer.com/content/pdf/10.1023/A%3A1022647915955.pdf"
+  ],
+  "cases": [
+    {
+      "pm": "*2.01",
+      "name": "Abs",
+      "formula": "(p -> not p) -> not p",
+      "atoms": [
+        "p"
+      ],
+      "expected": "TAUTOLOGY",
+      "historical_proof_verified": false
+    },
+    {
+      "pm": "*2.02",
+      "name": "Simp",
+      "formula": "q -> (p -> q)",
+      "atoms": [
+        "p",
+        "q"
+      ],
+      "expected": "TAUTOLOGY",
+      "historical_proof_verified": false
+    }
+  ],
+  "negative_controls": [
+    {
+      "name": "affirming_consequent",
+      "premises": [
+        "p -> q",
+        "q"
+      ],
+      "conclusion": "p",
+      "countermodel": {
+        "p": false,
+        "q": true
+      }
+    },
+    {
+      "name": "invalid_abs_lookalike",
+      "formula": "(p -> not p) -> p",
+      "countermodel": {
+        "p": false
+      }
+    },
+    {
+      "name": "invalid_simp_lookalike",
+      "formula": "q -> (q -> p)",
+      "countermodel": {
+        "p": false,
+        "q": true
+      }
+    }
+  ]
+}

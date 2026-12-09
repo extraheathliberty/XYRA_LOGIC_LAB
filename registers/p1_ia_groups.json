@@ -1,0 +1,151 @@
+{
+  "register": "PM-DEV-001",
+  "node": "P1-IA",
+  "version": "0.1-draft",
+  "date": "2026-12-09",
+  "authority": "LOGIC-FND-001 design only; 2026-12-08 Human Owner approach decision does not authorize beyond L0 execution",
+  "primary_source": "https://www.gutenberg.org/files/78050/78050-h/78050-h.htm",
+  "source_section": "Volume I / Part I / Section A / *1–*5",
+  "claim_level": "GROUP TITLES AND PAGES SOURCE VERIFIED; SUBTHEOREMS NOT MAPPED",
+  "independent_assurance": "NOT_PERFORMED",
+  "certified": false,
+  "development_groups": [
+    {
+      "id": "P1-IA-01",
+      "pm_group": "*1",
+      "pm_title": "Primitive Ideas and Propositions",
+      "source_page": 95,
+      "gate": "G1_DESIGN_CANDIDATE",
+      "coverage": "PARTIAL_CONCEPTUAL_AND_CODE",
+      "code": [
+        "PR21:src/xyra_logic/formal.py",
+        "PR22:src/xyra_logic/formal_core.py"
+      ],
+      "limitations": [
+        "No approved exact mapping from PM primitive propositions to the chosen modern axiom system",
+        "Primitive propositions, definition and inference rules are not yet represented as fully distinct versioned objects",
+        "Type and substitution admissibility are not certified"
+      ],
+      "design_contract": [
+        "Declare propositional grammar and formation rules",
+        "Declare axiom or natural-deduction system and differences from historical PM",
+        "Distinguish axiom, definition, premise, hypothesis and theorem in result metadata"
+      ],
+      "acceptance": [
+        "All accepted expressions well formed",
+        "All admitted primitive assertions traceable to a versioned foundation",
+        "Invalid symbols and malformed trees rejected",
+        "Explicit record of PM axioms adopted, translated or not adopted"
+      ]
+    },
+    {
+      "id": "P1-IA-02",
+      "pm_group": "*2",
+      "pm_title": "Immediate Consequences of the Primitive Propositions",
+      "source_page": 102,
+      "gate": "G1_DESIGN_CANDIDATE",
+      "coverage": "PROOF_RULE_CANDIDATE",
+      "code": [
+        "PR21:src/xyra_logic/proof.py",
+        "PR22:src/xyra_logic/formal_core.py"
+      ],
+      "limitations": [
+        "Proof-rule fragment incomplete relative to PM",
+        "Rule soundness not independently established for each mapped theorem",
+        "No canonical numbered PM theorem/result equivalence map"
+      ],
+      "design_contract": [
+        "Formally state each inference rule with premises and side conditions",
+        "Track derivation dependencies and scope",
+        "Associate every derived result with an applicable system and rule version"
+      ],
+      "acceptance": [
+        "Positive modus ponens, valid conjunction inferences",
+        "Reject dangling/forward references and arbitrary theorem assertion",
+        "Independently compare accepted proof steps against Boolean semantics",
+        "Provide countermodel for selected invalid proposed conclusions"
+      ]
+    },
+    {
+      "id": "P1-IA-03",
+      "pm_group": "*3",
+      "pm_title": "The Logical Product of two Propositions",
+      "source_page": 114,
+      "gate": "G1_DESIGN_CANDIDATE",
+      "coverage": "CONJUNCTION_FRAGMENT",
+      "code": [
+        "PR21:src/xyra_logic/formal.py",
+        "PR22:src/xyra_logic/formal_core.py"
+      ],
+      "limitations": [
+        "Conjunction operations exist but equivalence to PM definitions/theorems not established",
+        "No signed, independently reproduced PM-specific proof mapping"
+      ],
+      "design_contract": [
+        "Declare semantics of conjunction in modern calculus",
+        "Specify introduction, left/right elimination and soundness obligations",
+        "Identify historical notation and translation assumptions"
+      ],
+      "acceptance": [
+        "Truth table of conjunction exhaustive for 2 atoms",
+        "Derive each conjunct from conjunction with valid references",
+        "Do not derive unrelated atom from a conjunct",
+        "Independent semantic oracle and certificate replay where supported"
+      ]
+    },
+    {
+      "id": "P1-IA-04",
+      "pm_group": "*4",
+      "pm_title": "Equivalence and Formal Rules",
+      "source_page": 120,
+      "gate": "G1_DESIGN_CANDIDATE",
+      "coverage": "BICONDITIONAL_AND_RULE_FRAGMENT",
+      "code": [
+        "PR21:src/xyra_logic/formal.py",
+        "PR22:src/xyra_logic/formal_core.py"
+      ],
+      "limitations": [
+        "Biconditional truth evaluation exists but full equivalence proof-calculus and all formal side conditions not established",
+        "Proof implication-introduction handling varies by implementation; governance choice pending"
+      ],
+      "design_contract": [
+        "Specify material biconditional separately from proof equivalence",
+        "Specify substitution, theorem application and assumption discharge rules",
+        "Define normal form for replayable equivalence proofs"
+      ],
+      "acceptance": [
+        "Biconditional true precisely when truth values agree",
+        "Reject invalid equivalence introduction without both directions",
+        "Reject undischarged assumptions as unconditional theorem",
+        "Trace each formal rule to approved calculus and explicit caveats"
+      ]
+    },
+    {
+      "id": "P1-IA-05",
+      "pm_group": "*5",
+      "pm_title": "Miscellaneous Propositions",
+      "source_page": 128,
+      "gate": "G0_SOURCE_MAPPED",
+      "coverage": "UNMAPPED_PM_THEOREMS",
+      "code": [
+        "PR21:src/xyra_logic/formal.py",
+        "PR22:src/xyra_logic/formal_core.py"
+      ],
+      "limitations": [
+        "The actual individual PM propositions in *5 have not been transcribed/mapped one by one",
+        "No evidentiary basis for asserting section-level implementation"
+      ],
+      "design_contract": [
+        "Inventory each numbered proposition after direct primary-source review",
+        "Record transformations and any assumptions from previous groups",
+        "Mark unsupported historical constructs as non-translated"
+      ],
+      "acceptance": [
+        "Complete proposition inventory with primary source anchors",
+        "Per-theorem formalization trace and dependency list",
+        "Distinguish sound proof from countermodel and resource-limited unknown",
+        "Independent reviewer approves exact theorem correspondence"
+      ]
+    }
+  ]
+}
