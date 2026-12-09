@@ -6,6 +6,8 @@ on:
       - 'registers/PM-DEV-001.md'
       - 'registers/P1-IA-SPEC.md'
       - 'registers/P1-IA-01-PRIMITIVES.md'
+      - 'registers/P1-IA-02-CONSEQUENCES.md'
+      - 'registers/p1_ia_02_consequences.json'
       - 'registers/p1_ia_01_primitives.json'
       - 'registers/p1_ia_groups.json'
       - 'registers/pm_dev_001_sections.json'
