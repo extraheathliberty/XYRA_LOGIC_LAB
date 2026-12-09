@@ -7,6 +7,8 @@ on:
       - 'registers/P1-IA-SPEC.md'
       - 'registers/P1-IA-01-PRIMITIVES.md'
       - 'registers/P1-IA-02-CONSEQUENCES.md'
+      - 'registers/P1-IA-02A-THEOREM-CROSSWALK.md'
+      - 'registers/p1_ia_02a_theorems.json'
       - 'registers/p1_ia_02_consequences.json'
       - 'registers/p1_ia_01_primitives.json'
       - 'registers/p1_ia_groups.json'
