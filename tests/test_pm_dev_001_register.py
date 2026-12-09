@@ -6,6 +6,7 @@ import unittest
 
 PATH = Path(__file__).resolve().parents[1] / "registers" / "pm_dev_001_sections.json"
 P1IA_PATH = PATH.parent / "p1_ia_groups.json"
+PRIMITIVES_PATH = PATH.parent / "p1_ia_01_primitives.json"
 
 
 class PMRegisterStructureTests(unittest.TestCase):
@@ -69,6 +70,40 @@ class P1IADesignMappingTests(unittest.TestCase):
                 self.assertTrue(g["design_contract"])
                 self.assertTrue(g["acceptance"])
                 self.assertEqual(len(set(g["acceptance"])), len(g["acceptance"]))
+
+
+class P1IA01PrimitiveInventoryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.loads(PRIMITIVES_PATH.read_text(encoding="utf-8"))
+
+    def test_source_numbered_units_complete_and_unique(self):
+        expected = ["*1.01", "*1.1", "*1.11", "*1.2", "*1.3", "*1.4",
+                    "*1.5", "*1.6", "*1.7", "*1.71", "*1.72"]
+        actual = [item["id"] for item in self.data["nodes"]]
+        self.assertEqual(actual, expected)
+        self.assertEqual(len(set(actual)), 11)
+
+    def test_primitive_ideas_and_category_separation(self):
+        self.assertEqual(len(self.data["primitive_ideas"]), 6)
+        classes = {item["id"]: item["classification"] for item in self.data["nodes"]}
+        self.assertEqual(classes["*1.01"], "DEFINITION")
+        self.assertEqual(classes["*1.1"], "INFERENCE_PRINCIPLE")
+        self.assertEqual(classes["*1.11"], "TYPE_SENSITIVE_INFERENCE")
+        self.assertEqual(classes["*1.72"], "TYPE_IDENTIFICATION")
+        self.assertTrue(all(classes[f"*1.{n}"] == "PRIMITIVE_SCHEMA"
+                            for n in range(2, 7)))
+
+    def test_design_does_not_assert_mathematical_admission(self):
+        self.assertEqual(self.data["status"], "DESIGN_ONLY")
+        self.assertEqual(self.data["independent_assurance"], "NOT_PERFORMED")
+        self.assertFalse(self.data["committee_admission"])
+        self.assertFalse(self.data["executive_activation"])
+        for item in self.data["nodes"]:
+            with self.subTest(item=item["id"]):
+                self.assertEqual(item["implementation_claim"], "NOT_ADMITTED")
+                self.assertEqual(item["historical_equivalence"], "PENDING_INDEPENDENT_REVIEW")
+                self.assertEqual(item["test_claim"], "DESIGN_SPEC_ONLY")
 
 
 if __name__ == "__main__":
