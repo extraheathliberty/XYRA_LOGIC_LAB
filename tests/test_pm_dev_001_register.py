@@ -7,6 +7,7 @@ import unittest
 PATH = Path(__file__).resolve().parents[1] / "registers" / "pm_dev_001_sections.json"
 P1IA_PATH = PATH.parent / "p1_ia_groups.json"
 PRIMITIVES_PATH = PATH.parent / "p1_ia_01_primitives.json"
+CONSEQUENCES_PATH = PATH.parent / "p1_ia_02_consequences.json"
 
 
 class PMRegisterStructureTests(unittest.TestCase):
@@ -104,6 +105,46 @@ class P1IA01PrimitiveInventoryTests(unittest.TestCase):
                 self.assertEqual(item["implementation_claim"], "NOT_ADMITTED")
                 self.assertEqual(item["historical_equivalence"], "PENDING_INDEPENDENT_REVIEW")
                 self.assertEqual(item["test_claim"], "DESIGN_SPEC_ONLY")
+
+
+class P1IA02SourceInventoryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.loads(CONSEQUENCES_PATH.read_text(encoding="utf-8"))
+
+    def test_numbered_entries_are_unique_and_count_matches(self):
+        records = self.data["records"]
+        self.assertEqual(len(records), self.data["source_listed_numbered_entries"])
+        self.assertEqual(len(records), len(set(item["id"] for item in records)))
+        self.assertEqual(records[0]["id"], "*2.01")
+        self.assertEqual(records[-1]["id"], "*2.86")
+
+    def test_essential_named_results_are_mapped(self):
+        known = {item["id"]: item["kind"] for item in self.data["records"]}
+        required = {
+            "*2.01": "REDUCTIO",
+            "*2.02": "SIMPLIFICATION",
+            "*2.05": "SYLLOGISM",
+            "*2.06": "SYLLOGISM",
+            "*2.08": "IDENTITY",
+            "*2.11": "EXCLUDED_MIDDLE",
+            "*2.31": "DISJUNCTION_ASSOCIATIVITY",
+            "*2.32": "DISJUNCTION_ASSOCIATIVITY",
+            "*2.33": "BRACKET_ABBREVIATION",
+        }
+        for number, kind in required.items():
+            self.assertEqual(known[number], kind)
+
+    def test_no_equation_or_derivation_certification(self):
+        self.assertFalse(self.data["historical_certification"])
+        self.assertEqual(self.data["independent_assurance"], "NOT_PERFORMED")
+        self.assertEqual(self.data["executive_trials"], "HOLD")
+        for item in self.data["records"]:
+            with self.subTest(item=item["id"]):
+                self.assertFalse(item["formula_verified_from_primary_image"])
+                self.assertFalse(item["proof_dependencies_verified"])
+                self.assertEqual(item["gate"], "G0_SOURCE_MAPPED")
+                self.assertEqual(item["proof_replay_status"], "NOT_ATTEMPTED")
 
 
 if __name__ == "__main__":
