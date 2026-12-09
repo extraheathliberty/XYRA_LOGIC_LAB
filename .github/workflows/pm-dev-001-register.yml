@@ -5,6 +5,8 @@ on:
     paths:
       - 'registers/PM-DEV-001.md'
       - 'registers/P1-IA-SPEC.md'
+      - 'registers/P1-IA-01-PRIMITIVES.md'
+      - 'registers/p1_ia_01_primitives.json'
       - 'registers/p1_ia_groups.json'
       - 'registers/pm_dev_001_sections.json'
       - 'tests/test_pm_dev_001_register.py'
