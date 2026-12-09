@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'registers/PM-DEV-001.md'
+      - 'registers/P1-IA-SPEC.md'
+      - 'registers/p1_ia_groups.json'
       - 'registers/pm_dev_001_sections.json'
       - 'tests/test_pm_dev_001_register.py'
       - '.github/workflows/pm-dev-001-register.yml'
