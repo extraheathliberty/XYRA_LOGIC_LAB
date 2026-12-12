@@ -117,6 +117,12 @@ def qualify(raw, envelopes, sources, signed, correlation, keyring, guard, regist
         record = canonical({"correlation": correlation, "issuer": signed.issuer,
                             "request_sha256": hashlib.sha256(raw).hexdigest(),
                             "signed_request_digest": signed.request_digest,
+                            "request": raw.decode("utf-8"),
+                            "signed_request": asdict(signed),
+                            "evidence": [{"id": e.evidence_id, "issuer": e.issuer,
+                                          "source_digest": e.source_digest,
+                                          "issued_at": e.issued_at,
+                                          "signature": e.signature} for e in envelopes],
                             "result_sha256": hashlib.sha256(result_bytes).hexdigest(),
                             "result": result_bytes.decode("utf-8")}).decode("utf-8")
         audit.append("003C_ADVISORY_RESULT", record)
