@@ -1,0 +1,31 @@
+name: 003C offline Algorithm Lab engineering qualification
+on:
+  push:
+    branches:
+      - cc-logic-pipe-003c-algo-research-20261212
+permissions:
+  contents: read
+jobs:
+  bounded-offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run isolated 003C engineering tests
+        shell: bash
+        env:
+          PYTHONPATH: src
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_algo_qualification_003c.py' -v 2>&1 | tee 003c-engineering.log
+          grep -q '^Ran 28 tests' 003c-engineering.log
+          grep -q '^OK$' 003c-engineering.log
+      - name: Retain engineering test log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 003c-offline-engineering-log
+          path: 003c-engineering.log
