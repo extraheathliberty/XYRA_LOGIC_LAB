@@ -76,7 +76,7 @@ class TestProofLineage003(unittest.TestCase):
             validate_lineage(
                 self.premises,
                 (LineageStep("d1", self.p, "premise", ("p2",)),
-                 LineageStep("d2", self.q, "premise", ("p2",))),
+                 LineageStep("d2", self.p, "premise", ("p2",))),
                 "d1",
             )
 
