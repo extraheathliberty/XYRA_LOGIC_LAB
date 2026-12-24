@@ -60,6 +60,8 @@ def validate_lineage(
 
     registry = {}
     formal_premises = []
+    proof_steps = []
+    proof_index = {}
     for premise in premise_list:
         if not isinstance(premise, LineagePremise) or not _identifier(premise.identifier):
             raise LineageRejected("invalid_premise")
@@ -67,9 +69,9 @@ def validate_lineage(
             raise LineageRejected("duplicate_identifier")
         registry[premise.identifier] = (premise.formula, "premise")
         formal_premises.append(premise.formula)
+        proof_index[premise.identifier] = len(proof_steps)
+        proof_steps.append(ProofStep(premise.formula, "premise", ()))
 
-    proof_steps = []
-    proof_index = {}
     for step in step_list:
         if not isinstance(step, LineageStep) or not _identifier(step.identifier):
             raise LineageRejected("invalid_step")
