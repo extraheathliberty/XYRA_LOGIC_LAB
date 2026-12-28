@@ -38,3 +38,8 @@ HUMAN
 BASELINE ESTABLISHMENT ONLY.
 
 No production logic capability is represented by the founding repository.
+
+
+## CEQP Dual-Gate Control
+
+This repository adopts the XYRA Common Experiment and Qualification Packet discipline. Future jobs require both CTO technical-feasibility and CSO scientific-validity gates before movement. Local adoption record: docs/CEQP_LOCAL_ADOPTION.md.
