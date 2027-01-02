@@ -11,7 +11,7 @@ from xyra_logic.reasoning_assessment import assess_reasoning
 from xyra_logic.decision_gate import gate_proposition
 
 SCHEMA="xyra-logic-assurance-v1"
-CONSUMERS=frozenset({"AI_SULM","AUTOMATION","SANDBOX_FOUNDARY","PIPINGS","LOGIC","SUBSYSTEM"})
+CONSUMERS=frozenset({"AI_SULM","AUTOMATION","SANDBOX_FOUNDARY","PIPINGS","LOGIC","SUBSYSTEM","ALGORITHM_LAB"})
 MAX_EVIDENCE_IDS=64
 
 @dataclass(frozen=True)

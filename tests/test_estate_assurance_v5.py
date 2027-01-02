@@ -2,9 +2,13 @@ import unittest
 from xyra_logic.formal_core import Var,Not,Imp
 from xyra_logic.estate_assurance import assess_estate_request,CONSUMERS,SCHEMA
 P,Q=Var("P"),Var("Q")
+EXPECTED_CONSUMERS=frozenset({
+ "AI_SULM","AUTOMATION","SANDBOX_FOUNDARY","PIPINGS",
+ "LOGIC","SUBSYSTEM","ALGORITHM_LAB",
+})
 class TestEstateAssurance(unittest.TestCase):
- def test_all_six_consumers(self):
-  self.assertEqual(len(CONSUMERS),6)
+ def test_all_registered_consumers(self):
+  self.assertEqual(CONSUMERS,EXPECTED_CONSUMERS)
   for consumer in CONSUMERS:
    with self.subTest(consumer=consumer):
     r=assess_estate_request(consumer,[Imp(P,Q),P],Q,("evidence:001",))
