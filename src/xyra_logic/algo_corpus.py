@@ -1,8 +1,8 @@
 """Governed ALGO-HO-001 corpus intake and admission checks.
 
-Shape validation is separate from corpus qualification. Synthetic fixtures may
-exercise the adapter, but only verified real records with premise provenance
-may enter a qualified Algorithm Lab corpus.
+Shape validation is separate from corpus qualification. All records remain
+staged until an independently authorized provenance-verification path exists.
+A caller-provided provenance label is not evidence of verification.
 """
 from dataclasses import dataclass
 from typing import Iterable
@@ -42,6 +42,12 @@ class AlgorithmCorpusCase:
 
 
 @dataclass(frozen=True)
+class StagedCorpus:
+    corpus_id: str
+    cases: tuple[AlgorithmCorpusCase, ...]
+
+
+@dataclass(frozen=True)
 class QualifiedCorpus:
     corpus_id: str
     cases: tuple[AlgorithmCorpusCase, ...]
@@ -74,7 +80,7 @@ def validate_case_shape(case: AlgorithmCorpusCase):
     return case
 
 
-def admit_qualified_corpus(corpus_id: str, cases: Iterable[AlgorithmCorpusCase]):
+def stage_corpus(corpus_id: str, cases: Iterable[AlgorithmCorpusCase]) -> StagedCorpus:
     if not isinstance(corpus_id, str) or not corpus_id:
         raise CorpusRejected("invalid_corpus_id")
     case_list = tuple(cases)
@@ -86,6 +92,12 @@ def admit_qualified_corpus(corpus_id: str, cases: Iterable[AlgorithmCorpusCase])
         if case.case_id in seen:
             raise CorpusRejected("duplicate_case_id")
         seen.add(case.case_id)
-        if case.provenance_class != "REAL_VERIFIED":
-            raise CorpusRejected("real_verified_provenance_required")
-    return QualifiedCorpus(corpus_id, case_list)
+    return StagedCorpus(corpus_id, case_list)
+
+
+def admit_qualified_corpus(corpus_id: str, cases: Iterable[AlgorithmCorpusCase]):
+    """Admission remains on hold; a provenance label is not verification."""
+    staged = stage_corpus(corpus_id, cases)
+    if any(case.provenance_class != "REAL_VERIFIED" for case in staged.cases):
+        raise CorpusRejected("real_verified_provenance_required")
+    raise CorpusRejected("independent_provenance_verification_required")
