@@ -19,6 +19,7 @@ class TeacherAssignment:
     teacher_id: str
     prompt: str
     required_evidence: bool = True
+    required_conclusion: object | None = None
 
 
 @dataclass(frozen=True)
@@ -51,6 +52,11 @@ def assess_submission(assignment: TeacherAssignment, submission: StudentSubmissi
     except LineageRejected as exc:
         return TeacherStudentResult(
             "FAIL_FORMAL", False, False, (str(exc),)
+        )
+    if assignment.required_conclusion is not None and submission.steps[-1].formula != assignment.required_conclusion:
+        return TeacherStudentResult(
+            "INCOMPLETE_REASONING", True, False,
+            ("formal_structure_valid", "required_conclusion_not_established"),
         )
     if assignment.required_evidence and not submission.evidence_ids:
         return TeacherStudentResult(
