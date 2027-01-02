@@ -3,7 +3,7 @@ import unittest
 
 from xyra_logic.algo_corpus import (
     AlgorithmCorpusCase, CorpusRejected, admit_qualified_corpus,
-    validate_case_shape,
+    validate_case_shape, stage_corpus, StagedCorpus,
 )
 from xyra_logic.formal_core import Var
 
@@ -21,8 +21,11 @@ class TestAlgoCorpus004(unittest.TestCase):
             expected_disposition="SUPPORTED",
         )
 
-    def test_real_verified_case_admits(self):
-        corpus = admit_qualified_corpus("ALGO-HO-001-R1", (self.case,))
+    def test_real_label_stages_but_does_not_admit(self):
+        corpus = stage_corpus("ALGO-HO-001-R1", (self.case,))
+        self.assertIsInstance(corpus, StagedCorpus)
+        with self.assertRaisesRegex(CorpusRejected, "independent_provenance_verification_required"):
+            admit_qualified_corpus("ALGO-HO-001-R1", (self.case,))
         self.assertEqual(corpus.corpus_id, "ALGO-HO-001-R1")
         self.assertEqual(corpus.cases[0].case_id, "HO001-001")
 
@@ -31,6 +34,7 @@ class TestAlgoCorpus004(unittest.TestCase):
             **self.case.__dict__, "provenance_class": "SYNTHETIC_FIXTURE"
         })
         validate_case_shape(synthetic)
+        self.assertEqual(stage_corpus("SYNTHETIC", (synthetic,)).cases, (synthetic,))
         with self.assertRaisesRegex(CorpusRejected, "real_verified_provenance_required"):
             admit_qualified_corpus("ALGO-HO-001-R1", (synthetic,))
 
@@ -40,6 +44,10 @@ class TestAlgoCorpus004(unittest.TestCase):
         })
         with self.assertRaisesRegex(CorpusRejected, "real_verified_provenance_required"):
             admit_qualified_corpus("ALGO-HO-001-R1", (unverified,))
+
+    def test_empty_corpus_rejected(self):
+        with self.assertRaisesRegex(CorpusRejected, "empty_corpus"):
+            stage_corpus("ALGO-HO-001-R1", ())
 
     def test_unknown_topic_rejected(self):
         bad = self.case.__class__(**{**self.case.__dict__, "topic": "free_form_reasoning"})
